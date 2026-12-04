@@ -1,0 +1,60 @@
+﻿{
+  "version": 9,
+  "configurePresets": [
+    {
+      "name": "Winx64-Debug",
+      "displayName": "Windows x64-Debug",
+      "description": "Sets Ninja generator, build and install directory",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/out/build/x64-Debug",
+      "installDir": "${sourceDir}/out/install/x64-Debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/x64-Debug",
+        "OpenCV_DIR": "$env{OPENCV_CMAKE_DIR}",
+        "BUILD_PYTHON_WRAPPER": "False",
+        "BUILD_SHARED_LIBS": "True"
+      }
+    },
+    {
+      "name": "Winx64-Release",
+      "displayName": "Windows x64-Release",
+      "description": "Sets Ninja generator, build and install directory",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/out/build/x64-Release",
+      "installDir": "${sourceDir}/out/install/x64-Release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/x64-Release",
+        "OpenCV_DIR": "$env{OPENCV_CMAKE_DIR}",
+        "BUILD_PYTHON_WRAPPER": "False",
+        "BUILD_SHARED_LIBS": "True"
+      }
+    },
+    {
+      "name": "RPi5",
+      "displayName": "RPi5",
+      "description": "Sets Ninja generator, build and install directory",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
+        "BUILD_PYTHON_WRAPPER": "False",
+        "BUILD_SHARED_LIBS": "True"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "Winx64-Release",
+      "configurePreset": "Winx64-Release",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "Winx64-Debug",
+      "configurePreset": "Winx64-Debug",
+      "configuration": "Debug"
+    }
+  ]
+}
